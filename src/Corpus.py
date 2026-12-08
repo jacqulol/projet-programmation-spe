@@ -39,6 +39,43 @@ class Corpus:
         for doc in docs_tries[:n]:
             print(doc)
 
+    # --- NOUVELLES MÉTHODES POUR LA V2 (TD6) ---
+
+    def nettoyer_texte(self, texte):
+        import re
+        # Suppression des balises HTML et mise en minuscules
+        texte_propre = re.sub(r'<[^>]+>', ' ', texte)
+        texte_propre = texte_propre.lower().replace('\n', ' ')
+        return texte_propre
+
+    def stats(self, n=10):
+        # Compter les mots (TD 6, 2.3 et 2.4)
+        vocab = set()
+        freq = {}
+        for doc in self.id2doc.values():
+            texte_propre = self.nettoyer_texte(doc.texte)
+            mots = texte_propre.split()
+            vocab.update(mots)
+            for mot in mots:
+                freq[mot] = freq.get(mot, 0) + 1
+        
+        print(f"Nombre de mots différents : {len(vocab)}")
+        print(f"Les {n} mots les plus fréquents :")
+        mots_tries = sorted(freq.items(), key=lambda x: x[1], reverse=True)
+        for mot, count in mots_tries[:n]:
+            print(f" - {mot} : {count}")
+
+    def search(self, mot_clef):
+        # Recherche simple par expression régulière (TD 6, 1.1)
+        import re
+        resultats = []
+        for doc in self.id2doc.values():
+            if re.search(mot_clef, doc.texte, re.IGNORECASE):
+                resultats.append(doc.titre)
+        return resultats
+
+    # --- FIN DES NOUVELLES MÉTHODES ---
+
     def save(self, filename="corpus.csv"):
         data = []
         for doc_id, doc in self.id2doc.items():

@@ -41,3 +41,11 @@ if __name__ == "__main__":
             print(f"Taille moyenne des documents : {sum(tailles)/len(tailles):.2f} caractères")
 
     mon_corpus.save("corpus_test.csv")
+    print("\n--- Tests des statistiques (TD6) ---")
+    mon_corpus.stats(5)
+    
+    print("\n--- Test du moteur de recherche (TD7) ---")
+    from SearchEngine import SearchEngine
+    moteur = SearchEngine(mon_corpus)
+    resultats = moteur.search("python", n_resultats=5)
+    print(resultats)
